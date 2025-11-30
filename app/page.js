@@ -20,7 +20,7 @@ const Home = () => {
         </div>
         
         {/* Widgets */}
-        <div className="hidden lg:flex lg:flex-col">
+        <div className="flex flex-col">
           <Widgets />
         </div>
 

@@ -8,6 +8,7 @@ import { HiOutlineChat, HiOutlineHeart, HiHeart } from 'react-icons/hi'
 import { FaRetweet, FaRegBookmark, FaBookmark } from 'react-icons/fa'
 import { RiShareForwardLine } from 'react-icons/ri'
 import { IoStatsChart } from 'react-icons/io5'
+import { HiDotsHorizontal } from 'react-icons/hi'
 
 const TweetCard = ({ tweet }) => {
   const { data: session } = useSession()
@@ -40,26 +41,37 @@ const TweetCard = ({ tweet }) => {
   return (
     <div className="border-b border-gray-200 px-4 py-3 hover:bg-gray-50/50 transition-colors duration-150 cursor-pointer">
       <div className="flex space-x-3">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <Image
-            src={tweet.userImage || 'https://via.placeholder.com/40'}
+            src={tweet.userImage || '/maya.jpg'}
             alt={tweet.userName}
-            width={48}
-            height={48}
+            width={30}
+            height={10}
             className="rounded-full hover:opacity-90 transition-opacity"
           />
         </div>
         
         <div className="flex-1 min-w-0">
-          <div className="flex items-center space-x-1">
-            <p className="font-bold text-[15px] text-gray-900 hover:underline cursor-pointer">
-              {tweet.userName}
-            </p>
-            <span className="text-gray-500 text-[15px]">@{tweet.username}</span>
-            <span className="text-gray-500 text-[15px]">·</span>
-            <span className="text-gray-500 text-[15px] hover:underline cursor-pointer">
-              {getTimeAgo(tweet.timestamp)}
-            </span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-1">
+              <p className="font-bold text-[15px] text-gray-900 hover:underline cursor-pointer">
+                {tweet.userName}
+              </p>
+              <svg className="w-4 h-4 text-[#1d9bf0]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+              </svg>
+              <span className="text-gray-500 text-[15px]">@{tweet.username}</span>
+              <span className="text-gray-500 text-[15px]">·</span>
+              <span className="text-gray-500 text-[15px] hover:underline cursor-pointer">
+                {getTimeAgo(tweet.timestamp)}
+              </span>
+            </div>
+            <button 
+              onClick={(e) => e.stopPropagation()}
+              className="p-2 rounded-full hover:bg-[#1d9bf0]/10 hover:text-[#1d9bf0] text-gray-500 transition-all"
+            >
+              <HiDotsHorizontal className="h-5 w-5" />
+            </button>
           </div>
           
           <p className="text-gray-900 mt-0.5 text-[15px] leading-normal break-words">
@@ -194,7 +206,7 @@ const TweetCard = ({ tweet }) => {
           {showReply && session && (
             <div className="mt-3 flex space-x-3 pt-3 border-t border-gray-100 animate-in slide-in-from-top-2">
               <Image
-                src={session.user.image || '/default-avatar.png'}
+                src={session.user.image || '/maya.jpg'}
                 alt="Your avatar"
                 width={32}
                 height={32}

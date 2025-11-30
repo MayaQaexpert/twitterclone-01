@@ -203,7 +203,7 @@ export default function TweetBox() {
             </div>
           </div>
         </div>
-      </div>
+      </div>    
     </div>
   );
 }

@@ -54,7 +54,7 @@ export default function Sidebar() {
                 <SideMenuItem 
                   text="Notifications" 
                   Icon={IoNotificationsOutline} 
-                  badge={unreadCount}
+                  badge={unreadCount > 0 ? unreadCount : undefined}
                   active={pathname === '/notifications'}
                 />
               </div>
@@ -72,7 +72,16 @@ export default function Sidebar() {
               </div>
             </>
           )}
-          <SideMenuItem text="Grok" Icon={IoPlanet} />
+          <div className="hoverEffect p-3 flex items-center justify-center xl:justify-start w-14 xl:w-auto cursor-pointer">
+            <Image
+              src="/grok.png"
+              width={28}
+              height={28}
+              alt="Grok AI"
+              className="xl:mr-3"
+            />
+            <span className="hidden xl:inline text-[15px] font-bold">Grok</span>
+          </div>
           <SideMenuItem text="More" Icon={IoIosMore} />
         </div>
 
@@ -93,7 +102,7 @@ export default function Sidebar() {
                 onClick={() => setShowUserMenu(!showUserMenu)}
               >
                 <Image
-                  src={session.user.image || '/default-avatar.png'}
+                  src={session.user.image || '/maya.jpg'}
                   width={40}
                   height={40}
                   alt="User Image"
@@ -109,18 +118,41 @@ export default function Sidebar() {
               </div>
               
               {showUserMenu && (
-                <div className="absolute bottom-full left-0 mb-2 bg-white modern-shadow-lg rounded-2xl p-2 w-64 animate-in slide-in-from-bottom-2">
-                  <div className="px-4 py-3 border-b border-gray-100">
-                    <p className="font-bold text-sm">{session.user.name}</p>
-                    <p className="text-gray-500 text-sm">@{session.user.username}</p>
+                <>
+                  <div 
+                    className="fixed inset-0 z-40"
+                    onClick={() => setShowUserMenu(false)}
+                  />
+                  <div className="absolute bottom-full left-0 mb-2 bg-white shadow-[0_0_15px_rgba(101,119,134,0.2)] rounded-2xl overflow-hidden w-64 z-50 border border-gray-100">
+                    <button
+                      onClick={() => {
+                        setShowUserMenu(false);
+                        // Add logic for adding account
+                      }}
+                      className="w-full text-left px-4 py-3 hover:bg-gray-100 font-bold text-[15px] transition-colors border-b border-gray-100"
+                    >
+                      Add an existing account
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowUserMenu(false);
+                        signOut();
+                      }}
+                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-100 transition-colors"
+                    >
+                      <Image
+                        src={session.user.image || '/maya.jpg'}
+                        width={40}
+                        height={40}
+                        alt="User Image"
+                        className="rounded-full"
+                      />
+                      <div className="flex-1 text-left">
+                        <p className="font-bold text-[15px]">Log out @{session.user.username}</p>
+                      </div>
+                    </button>
                   </div>
-                  <button
-                    onClick={() => signOut()}
-                    className="w-full text-left px-4 py-3 hover:bg-gray-100 rounded-lg font-bold text-sm transition-colors"
-                  >
-                    Log out @{session.user.username}
-                  </button>
-                </div>
+                </>
               )}
             </div>
           ) : (

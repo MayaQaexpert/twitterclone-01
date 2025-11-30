@@ -25,7 +25,7 @@ const Feeds = () => {
             <div className="sm:hidden flex items-center w-full">
               {session ? (
                 <Image
-                  src={session.user.image || '/default-avatar.png'}
+                  src={session.user.image || '/maya.jpg'}
                   alt="Profile"
                   width={32}
                   height={32}
